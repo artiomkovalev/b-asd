@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: hydraulic-backend
+    ports:
+      - "4556:4556"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: hydraulic-frontend
+    ports:
+      - "4557:4557"
+    depends_on:
+      - backend
+    restart: unless-stopped
+  
